@@ -1,0 +1,19 @@
+[project]
+name = "cerbere-agent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "aiofiles>=25.1.0",
+    "chromadb>=1.5.9",
+    "fastapi[standard]>=0.128.8",
+    "grandalf>=0.8",
+    "langchain-anthropic>=0.3.22",
+    "langchain-core>=0.3.86",
+    "langchain-text-splitters>=0.3.11",
+    "langgraph>=0.6.11",
+    "pydantic-settings>=2.11.0",
+    "pymupdf>=1.26.5",
+    "sentence-transformers>=5.1.2",
+]

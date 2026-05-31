@@ -1,0 +1,87 @@
+DIGITAL OPERATIONAL RESILIENCE ACT (DORA) — INTERNAL COMPLIANCE SUMMARY
+Reference: Regulation (EU) 2022/2554
+Prepared by: Information Security & Legal — January 2026
+Classification: Internal — Compliance Team
+
+OVERVIEW
+The Digital Operational Resilience Act (DORA) entered into application on 17 January 2025.
+It applies to all financial entities operating in the EU, including banks, insurance companies,
+investment firms, and their critical ICT third-party service providers. Non-compliance may
+result in supervisory measures and administrative penalties up to 2% of total annual worldwide turnover.
+
+ARTICLE 5 — ICT RISK MANAGEMENT FRAMEWORK
+Financial entities must maintain and update an ICT risk management framework. This framework must:
+- Identify and document all ICT assets (hardware, software, data) supporting critical functions
+- Implement protection measures ensuring availability, authenticity, integrity, and confidentiality
+- Detect anomalous activities through continuous monitoring
+- Define recovery objectives (RTO and RPO) for each critical ICT system
+- Test and review the framework at least annually
+
+ARTICLE 9 — PROTECTION AND PREVENTION
+Financial entities must implement ICT security policies including:
+- Patch and update management: critical vulnerabilities (CVSS >= 7.0) must be remediated
+  within 30 days. Critical severity (CVSS >= 9.0) must be remediated within 72 hours.
+- Access rights management: principle of least privilege, access reviews every 6 months
+- Encryption of data at rest and in transit using industry-standard algorithms (AES-256, TLS 1.2+)
+- Multi-factor authentication for all privileged access to production systems
+- Network segmentation between production, development, and test environments
+
+ARTICLE 10 — DETECTION
+Financial entities must implement ICT-related incident detection capabilities:
+- Continuous monitoring of all production ICT systems
+- Alert thresholds must be defined for all critical metrics (CPU, memory, storage, network)
+- Unacknowledged critical alerts must be escalated within 2 hours
+- Security Information and Event Management (SIEM) integration required for all production assets
+- Audit logs retained for minimum 5 years for regulated activities, 1 year minimum for all systems
+
+ARTICLE 11 — RESPONSE AND RECOVERY
+Financial entities must have documented ICT business continuity policies:
+- Recovery Time Objective (RTO) for critical systems: maximum 4 hours
+- Recovery Point Objective (RPO) for critical systems: maximum 24 hours
+- Backup testing must be performed quarterly with documented results
+- Disaster recovery tests must be performed annually
+- Snapshots and backups of critical systems must be retained for minimum 30 days
+
+ARTICLE 17 — ICT-RELATED INCIDENT CLASSIFICATION
+Incidents must be classified as major if they meet any of:
+- Duration exceeding 2 hours affecting critical functions
+- Impact on more than 10% of end users or counterparties
+- Data loss or unavailability exceeding RTO thresholds
+- Reputational or financial impact above defined thresholds
+Major incidents must be reported to the competent authority within 4 hours of classification.
+
+ARTICLE 25 — ADVANCED TESTING — THREAT-LED PENETRATION TESTING (TLPT)
+Significant financial entities must conduct TLPT every 3 years on systems supporting critical functions.
+ICT systems in scope must be identified based on their criticality. Results must be reported
+to the competent authority. Vulnerabilities identified must be remediated within defined timeframes.
+
+INTERNAL COMPLIANCE CHECKLIST — INFRASTRUCTURE TEAM
+Based on DORA obligations, the following infrastructure controls are mandatory:
+
+PATCH MANAGEMENT (Art. 9)
+- [ ] All CVEs with CVSS >= 9.0 remediated within 72 hours
+- [ ] All CVEs with CVSS >= 7.0 remediated within 30 days
+- [ ] Monthly patch compliance report submitted to CISO
+
+MONITORING & ALERTING (Art. 10)
+- [ ] 100% of production VMs covered by alert rules
+- [ ] Critical alerts acknowledged within 2 hours
+- [ ] SIEM receiving logs from all production assets
+- [ ] Audit log retention >= 1 year configured for all systems
+
+BACKUP & RECOVERY (Art. 11)
+- [ ] RTO documented for all critical systems (<= 4 hours)
+- [ ] RPO documented for all critical systems (<= 24 hours)
+- [ ] Quarterly backup restore tests completed and documented
+- [ ] Snapshot retention >= 30 days for critical production VMs
+
+ACCESS CONTROL (Art. 9)
+- [ ] MFA enforced for all privileged production access
+- [ ] Access reviews completed every 6 months
+- [ ] Privileged access sessions logged and audited
+- [ ] Network segmentation verified between PROD/DEV/TEST
+
+ENCRYPTION (Art. 9)
+- [ ] All production VMs with customer data encrypted at rest
+- [ ] TLS 1.2+ enforced for all inter-service communication
+- [ ] Encryption key rotation performed annually

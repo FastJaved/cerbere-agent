@@ -1,0 +1,16 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Environment — never commit API keys
+.env
+
+# ChromaDB data — regenerated on first startup in demo mode
+data/

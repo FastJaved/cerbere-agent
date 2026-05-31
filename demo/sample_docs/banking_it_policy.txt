@@ -1,0 +1,70 @@
+IT SECURITY AND INFRASTRUCTURE POLICY
+Version 3.2 — Effective January 2026
+Classification: Internal
+
+1. SNAPSHOT AND BACKUP MANAGEMENT
+
+1.1 Snapshot Retention Policy
+Virtual machine snapshots must not be retained for more than 7 days in production environments.
+Snapshots older than 7 days are considered a compliance violation and must be deleted or escalated
+to the infrastructure team for review. In development and test environments, the retention limit
+is 30 days. All snapshot creation and deletion events must be logged in the ITSM system.
+
+1.2 Backup Policy
+All production virtual machines must be covered by a backup policy with a minimum recovery
+point objective (RPO) of 24 hours and a recovery time objective (RTO) of 4 hours.
+Backup jobs must be verified weekly through automated restore tests. Backup failures must
+be escalated to the on-call engineer within 2 hours.
+
+2. ENCRYPTION REQUIREMENTS
+
+2.1 Encryption at Rest
+All virtual machines handling customer data or classified information must have disk encryption
+enabled. VMware environments must use VM Encryption or vSAN Encryption. Azure workloads must
+use Azure Disk Encryption (ADE) with customer-managed keys stored in Azure Key Vault.
+Compliance with this requirement is verified monthly by the security team.
+
+2.2 Encryption in Transit
+All inter-service communication must use TLS 1.2 or higher. TLS 1.0 and 1.1 are prohibited.
+Certificates must be issued by the internal PKI authority and renewed at least 30 days before
+expiry. Expired certificates are a critical compliance violation.
+
+3. ACCESS CONTROL AND AUDIT LOGGING
+
+3.1 Audit Logging Requirements
+All privileged access to production infrastructure must be logged. Audit logs must capture:
+- User identity and authentication method
+- Timestamp of access (UTC)
+- Resource accessed and action performed
+- Source IP address
+
+Logs must be retained for a minimum of 12 months and stored in an immutable, tamper-evident
+system. Log shipping failures must be detected within 1 hour.
+
+3.2 Privileged Access Management
+Production environment access requires approval from two team leads. Access grants expire
+after 8 hours and must be renewed. Standing privileged access to production is prohibited
+except for the infrastructure automation service accounts.
+
+4. NETWORK ISOLATION
+
+4.1 Network Segmentation Policy
+Production workloads must be isolated in dedicated network segments (VLANs or VPCs) with
+no direct connectivity to development or test environments. All cross-zone traffic must
+pass through a firewall with explicit allow rules. Any deviation requires a security
+exception approved by the CISO.
+
+4.2 Firewall Rule Review
+Firewall rules must be reviewed quarterly. Unused rules (no traffic for 90 days) must
+be removed. Emergency rules added outside the change management process expire after 24 hours.
+
+5. PATCH MANAGEMENT
+
+5.1 Critical Patches
+Critical security patches (CVSS score >= 9.0) must be applied within 72 hours of release.
+High severity patches (CVSS >= 7.0) must be applied within 14 days. All other patches
+must be applied within 90 days.
+
+5.2 Host Patch Level Compliance
+ESXi hosts must run a patch level no older than 6 months. Hosts running end-of-support
+versions must be escalated to the infrastructure roadmap for immediate upgrade planning.

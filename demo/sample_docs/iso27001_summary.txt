@@ -1,0 +1,52 @@
+ISO/IEC 27001:2022 — CONTROLS SUMMARY FOR INFRASTRUCTURE TEAMS
+Internal Reference Document — Prepared by the Information Security Office
+
+ANNEX A CONTROLS — SELECTED EXCERPTS RELEVANT TO INFRASTRUCTURE
+
+A.8.9 — Configuration Management
+Configurations of hardware, software, services and networks shall be established, documented,
+implemented, monitored and reviewed. Baseline configurations must be defined for all asset types.
+Deviations from baseline must be tracked as exceptions and reviewed monthly.
+
+A.8.13 — Information Backup
+Backup copies of information, software and system images shall be maintained and regularly tested.
+The organisation must define recovery point objectives and recovery time objectives for all
+critical systems. Backup testing must be performed at least quarterly.
+
+A.8.24 — Use of Cryptography
+Rules for the effective use of cryptography shall be defined and implemented. This includes
+key management procedures, algorithm standards (AES-256 for data at rest, TLS 1.2+ for data
+in transit), and rotation schedules. Cryptographic keys must be rotated at least annually.
+
+A.5.33 — Protection of Records
+Records shall be protected from loss, destruction, falsification, unauthorised access and
+unauthorised release. Audit logs are classified as records and subject to this control.
+Minimum retention period for security audit logs is 12 months, with 3 years recommended
+for regulated activities.
+
+A.8.16 — Monitoring Activities
+Networks, systems and applications shall be monitored for anomalous behaviour and appropriate
+actions taken to evaluate potential information security incidents. Alerting thresholds must
+be defined and reviewed quarterly. Unacknowledged critical alerts older than 2 hours are
+considered a process compliance failure.
+
+A.5.15 — Access Control
+Rules to control physical and logical access to information and other associated assets shall
+be established and implemented based on business and information security requirements.
+Principle of least privilege must be applied. Access reviews must be performed every 6 months.
+
+A.8.8 — Management of Technical Vulnerabilities
+Information about technical vulnerabilities of information systems in use shall be obtained
+in a timely fashion. Critical vulnerabilities (CVSS >= 9.0) must be remediated within 72 hours.
+A vulnerability register must be maintained and reviewed weekly by the security team.
+
+AUDIT CHECKLIST — QUARTERLY REVIEW ITEMS
+
+- Snapshot retention: verify no production snapshots older than 7 days
+- Backup verification: confirm last successful restore test date
+- Encryption compliance: all production VMs encrypted at rest
+- Audit log integrity: verify log shipping to SIEM is operational
+- Access review: confirm quarterly access certification completed
+- Patch compliance: no hosts with patches older than 90 days
+- Firewall rules: confirm quarterly review completed and unused rules removed
+- Certificate expiry: no certificates expiring within 30 days
